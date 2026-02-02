@@ -1,0 +1,285 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Status</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#0b0d12;
+  --panel:#11141c;
+  --text:#d6d9e0;
+  --muted:#8a8f9c;
+  --accent:#ff9ecb;
+  --error:#ff4d6d;
+  --success:#7cffc2;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at top,#151a32,var(--bg));
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:var(--text);
+  overflow:hidden;
+}
+
+.panel{
+  width:90%;
+  max-width:420px;
+  background:linear-gradient(180deg,#151a32,var(--panel));
+  border-radius:18px;
+  padding:26px;
+  box-shadow:0 30px 70px rgba(0,0,0,.65);
+  position:relative;
+  animation:fade .6s ease;
+}
+
+.panel::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,.03),
+    rgba(255,255,255,.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events:none;
+  opacity:.15;
+}
+
+h1{
+  margin:0 0 10px;
+  font-size:22px;
+  letter-spacing:.05em;
+}
+
+p{
+  font-size:14px;
+  line-height:1.6;
+  color:var(--muted);
+  margin:10px 0;
+}
+
+.log{
+  font-family:monospace;
+  font-size:13px;
+  color:#9aa4ff;
+}
+
+.error{color:var(--error);}
+.success{color:var(--success);}
+
+.btns{
+  display:flex;
+  gap:12px;
+  margin-top:18px;
+}
+
+button{
+  flex:1;
+  padding:10px;
+  background:#1d2248;
+  border:1px solid #2d3375;
+  border-radius:8px;
+  color:var(--text);
+  font-size:13px;
+  cursor:pointer;
+}
+
+button:hover{background:#262d6a;}
+
+.hidden{
+  margin-top:22px;
+  font-size:11px;
+  opacity:.35;
+  cursor:pointer;
+}
+
+.glitch{animation:glitch .18s linear;}
+
+@keyframes glitch{
+  0%{transform:none}
+  20%{transform:translate(-2px,1px)}
+  40%{transform:translate(2px,-1px)}
+  60%{transform:translate(-1px,2px)}
+  80%{transform:translate(1px,-2px)}
+  100%{transform:none}
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.heart{
+  position:absolute;
+  bottom:-30px;
+  font-size:20px;
+  opacity:.8;
+  animation:rise 8s linear infinite;
+}
+
+@keyframes rise{
+  to{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel" id="panel">
+  <h1>SYSTEM ERROR</h1>
+  <p class="error">Unexpected emotional state detected</p>
+
+  <p>
+    Website loaded successfully.<br>
+    Interface responsive.
+  </p>
+
+  <div class="log">
+    > Checking atmosphere…<br>
+    > Result: unstable
+  </div>
+
+  <div class="btns">
+    <button onclick="fail()">Retry</button>
+    <button onclick="fail()">Ignore</button>
+  </div>
+
+  <div class="hidden" onclick="next()">run deeper scan</div>
+</div>
+
+<script>
+let step = 0;
+const panel = document.getElementById("panel");
+
+function fail(){
+  panel.classList.add("glitch");
+  setTimeout(()=>panel.classList.remove("glitch"),180);
+}
+
+function next(){
+  step++;
+
+  if(step===1){
+    panel.innerHTML=`
+      <h1>FACIAL ANALYSIS</h1>
+      <p>Scanning user expression…</p>
+      <div class="log">
+        > Smile detected: ❌<br>
+        > Joy levels: low
+      </div>
+      <p class="error">
+        Site instability linked to missing smile.
+      </p>
+      <div class="hidden" onclick="next()">attempt emotional fix</div>
+    `;
+  }
+
+  else if(step===2){
+    panel.innerHTML=`
+      <h1>DEPENDENCY ERROR</h1>
+      <p>This webpage depends on one thing.</p>
+      <div class="log">
+        > Requirement: her happiness<br>
+        > Status: not found
+      </div>
+      <p>Without it, nothing works.</p>
+      <div class="hidden" onclick="next()">manual override</div>
+    `;
+  }
+
+  else if(step===3){
+    panel.innerHTML=`
+      <h1>MANUAL MESSAGE</h1>
+      <p>If you're not smiling,<br>something is wrong with <b>me</b>.</p>
+      <p>Your happiness matters more than this page.</p>
+      <div class="hidden" onclick="next()">continue</div>
+    `;
+  }
+
+  else if(step===4){
+    panel.innerHTML=`
+      <h1>PRIORITY CHECK</h1>
+
+      <pre style="font-size:14px;line-height:1.2;color:#ff9ecb;text-align:center;">
+ (•‿•)  ♡  (•‿•)
+   \\         //
+    \\_______//
+      </pre>
+
+      <p style="color:var(--text)">
+        I care about you.<br>
+        Your smile matters to me.
+      </p>
+
+      <p>If you feel even a little okay,<br>type something below 💗</p>
+
+      <input
+        style="width:100%;padding:10px;border-radius:8px;border:none;
+        background:#1c2045;color:#fff;margin-top:10px;"
+        placeholder="type anything…">
+
+      <div class="hidden" onclick="next()">continue</div>
+    `;
+  }
+
+  else if(step===5){
+    panel.innerHTML=`
+      <h1>FINAL REQUEST</h1>
+      <p style="color:var(--text)">
+        Will you be my Valentine? 🌷
+      </p>
+      <div class="btns">
+        <button onclick="fail()">No</button>
+        <button onclick="next()">Yes</button>
+      </div>
+    `;
+  }
+
+  else if(step===6){
+    panel.innerHTML=`
+      <h1 class="success">SYSTEM RECOVERED</h1>
+      <p class="success">
+        Smile detected ✔<br>
+        Happiness restored
+      </p>
+
+      <p style="color:var(--text);margin-top:14px">
+        💑<br>
+        Everything works again<br>
+        because you smiled.
+      </p>
+
+      <p style="margin-top:12px;color:var(--text)">
+        I'm the luckiest person in the world ❤️
+      </p>
+    `;
+    spawnHearts();
+  }
+}
+
+function spawnHearts(){
+  const hearts=["❤️","💖","💕","💞","💗","🥰"];
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*100+"%";
+    h.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+  },400);
+}
+</script>
+
+</body>
+</html>
